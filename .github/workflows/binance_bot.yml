@@ -30,8 +30,8 @@ jobs:
 
       - name: Exécuter le bot Testnet
         env:
-          BINANCE_TESTNET_API_KEY: ${{ secrets.API_KEY }}
-          BINANCE_TESTNET_API_SECRET: ${{ secrets.SECRET_KEY }}
+          API_KEY: ${{ secrets.API_KEY }}
+          API_SECRET: ${{ secrets.SECRET_KEY }}
           PAIR_SYMBOL: "BTCUSDT"
           ORDER_SIDE: "BUY"
           QUOTE_BUDGET: "25"
