@@ -9,7 +9,7 @@ on:
         default: "false"
   schedule:
     # Exécution toutes les heures (en UTC) — à adapter selon ta stratégie
-    - cron: "0 * * * *"
+      - cron: "0 * * * *"
 
 jobs:
   run-bot:
