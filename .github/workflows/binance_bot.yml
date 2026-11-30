@@ -1,1 +1,39 @@
+name: Bot Binance Spot Testnet
 
+on:
+  workflow_dispatch:
+    inputs:
+      passer_ordre_reel:
+        description: "Envoyer un vrai ordre sur le Testnet (true/false)"
+        required: false
+        default: "false"
+  schedule:
+    # Exécution toutes les heures (en UTC) — à adapter selon ta stratégie
+    - cron: "0 * * * *"
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Cloner le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Exécuter le bot Testnet
+        env:
+          BINANCE_TESTNET_API_KEY: ${{ secrets.API_KEY }}
+          BINANCE_TESTNET_API_SECRET: ${{ secrets.SECRET_KEY }}
+          PAIR_SYMBOL: "BTCUSDT"
+          ORDER_SIDE: "BUY"
+          QUOTE_BUDGET: "25"
+          PASSER_ORDRE_REEL: ${{ inputs.passer_ordre_reel || 'false' }}
+        run: python bot.py
