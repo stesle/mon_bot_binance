@@ -7,7 +7,7 @@ from urllib.parse import urlencode
 import requests
 
 
-BASE_URL = "https://testnet.binance.vision/api"
+BASE_URL = "https://api1.testnet.binance.vision/api"
 
 
 def arrondir_au_pas(valeur: Decimal, pas: Decimal) -> Decimal:
